@@ -3,6 +3,7 @@ import type { ICourse } from './types';
 import courseDataJson from './data/courses.json';
 import { CourseCard } from './components/CourseCard';
 import './App.css';
+import { useSelection } from './hooks/useSelection';
 
 const courseData = courseDataJson satisfies ICourse[];
 const validateSeats = (seats: string) => {
@@ -17,11 +18,22 @@ const validateTitle = (title: string) => {
 };
 
 function App() {
+  return (
+    <>
+      <CourseGrid />
+      <CourseList />
+    </>
+  );
+}
+
+export default App;
+
+function CourseGrid() {
   const [courses, setCourses] = useState<ICourse[]>(courseData);
   const [title, setTitle] = useState<string>('');
   const [seats, setSeats] = useState<string>('');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string>('');
+  const { selectedId, select, reset } = useSelection();
 
   const onSelect = (course: ICourse) => {
     setError('');
@@ -29,11 +41,11 @@ function App() {
     if (selectedId === course.id) {
       setTitle('');
       setSeats('');
-      setSelectedId(null);
+      reset();
       return;
     }
 
-    setSelectedId(course.id);
+    select(course.id);
     setTitle(course.title);
     setSeats(String(course.seats));
   };
@@ -72,27 +84,34 @@ function App() {
   };
 
   return (
-    <div>
-      {selectedId && (
-        <form onSubmit={handleSubmit}>
-          <div>
-            <label>
-              Название курса
-              <input type="text" value={title} onChange={handleTitleChange} />
-            </label>
-          </div>
-          <div>
-            <label>
-              Количество мест
-              <input type="number" value={seats} onChange={handleSeatsChange} />
-            </label>
-          </div>
-          <div>
-            <button type="submit">Изменить</button>
-            <div style={{ color: 'red' }}>{error}</div>
-          </div>
-        </form>
-      )}
+    <>
+      <h2>Course Grid</h2>
+      <div>
+        {selectedId !== null && (
+          <form onSubmit={handleSubmit}>
+            <div>
+              <label>
+                Название курса
+                <input type="text" value={title} onChange={handleTitleChange} />
+              </label>
+            </div>
+            <div>
+              <label>
+                Количество мест
+                <input
+                  type="number"
+                  value={seats}
+                  onChange={handleSeatsChange}
+                />
+              </label>
+            </div>
+            <div>
+              <button type="submit">Изменить</button>
+              <div style={{ color: 'red' }}>{error}</div>
+            </div>
+          </form>
+        )}
+      </div>
       <div
         style={{
           padding: '16px',
@@ -104,14 +123,74 @@ function App() {
         {courses.map((course) => (
           <CourseCard
             course={course}
-            onSelect={onSelect}
             selectedId={selectedId}
+            onSelect={onSelect}
             key={course.id}
           />
         ))}
       </div>
-    </div>
+    </>
   );
 }
 
-export default App;
+function CourseList() {
+  const { selectedId, select, reset } = useSelection();
+
+  const selectedCourse =
+    courseData.find((course) => course.id === selectedId) ?? null;
+
+  const onSelect = (course: ICourse) => {
+    if (!selectedCourse || selectedCourse.id !== course.id) {
+      select(course.id);
+    } else {
+      reset();
+    }
+  };
+
+  if (false) {
+    // @ts-expect-error select принимает только string
+    select(123);
+  }
+
+  return (
+    <>
+      <h2>Course List</h2>
+
+      {selectedCourse && (
+        <div>
+          <h3>Выбранный курс:</h3>
+          <div>Название: {selectedCourse.title}</div>
+          <div>Категория: {selectedCourse.category}</div>
+          <div>Мест: {selectedCourse.seats}</div>
+          <div>Версия: {selectedCourse.version}</div>
+        </div>
+      )}
+
+      <ul
+        style={{
+          padding: '16px',
+        }}
+      >
+        {courseData.map((course) => (
+          <li
+            key={course.id}
+            style={{ display: 'flex', gap: '50px', padding: '8px' }}
+          >
+            <div>Название: {course.title}</div>
+            <div>Категория: {course.category}</div>
+            <div>Мест: {course.seats}</div>
+            <div>Версия: {course.version}</div>
+            <button
+              style={
+                selectedId === course.id ? { backgroundColor: 'green' } : {}
+              }
+              onClick={() => onSelect(course)}
+            >
+              Выбрать
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

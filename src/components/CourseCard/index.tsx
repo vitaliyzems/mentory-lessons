@@ -1,7 +1,7 @@
 import type { CourseCardProps } from '../../types';
 import './index.css';
 
-export function CourseCard({ course, onSelect, selectedId }: CourseCardProps) {
+export function CourseCard({ course, selectedId, onSelect }: CourseCardProps) {
   const isSelected = selectedId === course.id;
 
   return (

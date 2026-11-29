@@ -11,3 +11,9 @@ export interface CourseCardProps {
   selectedId: string | null;
   onSelect: (course: ICourse) => void;
 }
+
+export interface IUseSelection {
+  selectedId: string | null;
+  select: (id: string) => void;
+  reset: () => void;
+}
