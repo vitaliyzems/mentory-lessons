@@ -4,8 +4,26 @@ import courseDataJson from './data/courses.json';
 import { CourseCard } from './components/CourseCard';
 import './App.css';
 import { useSelection } from './hooks/useSelection';
+import { groupBy } from './utils/groupBy';
 
 const courseData = courseDataJson satisfies ICourse[];
+const requests = [
+  { id: '1', status: 'pending' },
+  { id: '2', status: 'approved' },
+  { id: '3', status: 'pending' },
+];
+
+const groupedCoursesByCategory = groupBy(
+  courseData,
+  (course) => course.category,
+);
+const groupedRequestsByStatus = groupBy(requests, (request) => request.status);
+const emptyResult = groupBy([], () => 'empty');
+
+console.log(groupedCoursesByCategory);
+console.log(groupedRequestsByStatus);
+console.log(emptyResult);
+
 const validateSeats = (seats: string) => {
   if (!seats.trim() || Number(seats) < 0 || !Number.isInteger(Number(seats))) {
     return false;
@@ -146,11 +164,6 @@ function CourseList() {
       reset();
     }
   };
-
-  if (false) {
-    // @ts-expect-error select принимает только string
-    select(123);
-  }
 
   return (
     <>
