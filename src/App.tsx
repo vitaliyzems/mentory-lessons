@@ -1,38 +1,45 @@
 import coursesJson from './data/courses.json';
-import invalidCoursesJson from './data/invalid-courses.json';
+import { CourseEditForm } from './components/CourseEditForm/CourseEditForm';
 import { validateCourses } from './utils/validateCourses';
+import { useState } from 'react';
+import { CourseGrid } from './components/CourseGrid';
+import { useSelection } from './hooks/useSelection';
 import './App.css';
+import type { ICourse } from './types';
 
-const coursesValidationResult = validateCourses(coursesJson);
-const invalidCoursesValidationResult = validateCourses(invalidCoursesJson);
-
-const courses = coursesValidationResult.success
-  ? coursesValidationResult.data
-  : [];
-
-const invalidCourses = invalidCoursesValidationResult.success
-  ? invalidCoursesValidationResult.data
-  : [];
-
-if (!coursesValidationResult.success) {
-  console.error(
-    coursesValidationResult.error.path,
-    coursesValidationResult.error.message,
-  );
-}
-
-if (!invalidCoursesValidationResult.success) {
-  console.error(
-    invalidCoursesValidationResult.error.path,
-    invalidCoursesValidationResult.error.message,
-  );
-}
-
-console.log('courses', courses);
-console.log('invalid courses', invalidCourses);
+const coursesData = validateCourses(coursesJson);
 
 function App() {
-  return <></>;
+  const [courses, setCourses] = useState(
+    coursesData.success ? coursesData.data : [],
+  );
+  const { selectedId, select, reset } = useSelection();
+
+  const selectedCourse = courses.find((course) => course.id === selectedId);
+
+  const handleSubmit = (updatedCourse: ICourse) => {
+    setCourses((prevCourses) =>
+      prevCourses.map((course) =>
+        course.id === updatedCourse.id ? updatedCourse : course,
+      ),
+    );
+
+    reset();
+  };
+
+  return (
+    <>
+      <CourseGrid courses={courses} selectedId={selectedId} onSelect={select} />
+      {selectedCourse && (
+        <CourseEditForm
+          key={selectedCourse.id}
+          course={selectedCourse}
+          onSubmit={handleSubmit}
+          onCancel={reset}
+        />
+      )}
+    </>
+  );
 }
 
 export default App;

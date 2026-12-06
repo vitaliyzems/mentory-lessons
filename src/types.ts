@@ -41,7 +41,7 @@ export type CourseEdit = Partial<Pick<ICourse, 'title' | 'seats'>> & {
 export interface CourseCardProps {
   course: ICourse;
   selectedId: string | null;
-  onSelect: (course: ICourse) => void;
+  onSelect: (id: string) => void;
 }
 
 export interface IUseSelection {

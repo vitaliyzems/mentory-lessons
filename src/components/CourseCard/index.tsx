@@ -18,7 +18,7 @@ export function CourseCard({ course, selectedId, onSelect }: CourseCardProps) {
       <div>Версия: {course.version}</div>
       <button
         className={isSelected ? 'selected' : ''}
-        onClick={() => onSelect(course)}
+        onClick={() => onSelect(course.id)}
       >
         {isSelected ? 'Отменить выбор' : 'Выбрать'}
       </button>
