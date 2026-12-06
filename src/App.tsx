@@ -23,6 +23,35 @@ const requests = [
   { id: '2', status: 'approved' },
   { id: '3', status: 'pending' },
 ];
+const specialKeys = [
+  { id: '1', key: 'constructor' },
+  { id: '2', key: '__proto__' },
+  { id: '3', key: 'constructor' },
+];
+
+const groupedCoursesByCategory = groupBy(
+  courseData,
+  (course) => course.category,
+);
+const groupedRequestsByStatus = groupBy(requests, (request) => request.status);
+const emptyResult = groupBy([], () => 'empty');
+const groupedSpecialKeys = groupBy(specialKeys, (item) => item.key);
+
+console.log(groupedCoursesByCategory);
+console.log(groupedRequestsByStatus);
+console.log(emptyResult);
+console.log(groupedSpecialKeys);
+
+const validateSeats = (seats: string) => {
+  if (!seats.trim() || Number(seats) < 0 || !Number.isInteger(Number(seats))) {
+    return false;
+  }
+  return true;
+};
+
+const validateTitle = (title: string) => {
+  return Boolean(title.trim());
+};
 const requestsColumns: Column<{ id: string; status: string }>[] = [
   {
     id: 'id',
