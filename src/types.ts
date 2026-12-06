@@ -1,3 +1,5 @@
+export type FixtureName = 'valid' | 'invalid' | 'empty';
+
 export type CourseCategory = 'frontend' | 'fullstack' | 'quality';
 
 export interface ValidationError {
