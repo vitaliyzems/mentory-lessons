@@ -1,23 +1,9 @@
 import type { ICourse } from './types';
 import courseDataJson from './data/courses.json';
-import { Table } from './components/Table';
-import type { Column } from './components/Table/types';
+import { groupBy } from './utils/groupBy';
 import './App.css';
 
 const courseData = courseDataJson satisfies ICourse[];
-const courseColumns: Column<ICourse>[] = [
-  {
-    id: 'title',
-    title: 'Название',
-    render: (course) => course.title,
-  },
-  {
-    id: 'category',
-    title: 'Категория',
-    render: (course) => course.category,
-  },
-];
-
 const requests = [
   { id: '1', status: 'pending' },
   { id: '2', status: 'approved' },
@@ -42,44 +28,8 @@ console.log(groupedRequestsByStatus);
 console.log(emptyResult);
 console.log(groupedSpecialKeys);
 
-const validateSeats = (seats: string) => {
-  if (!seats.trim() || Number(seats) < 0 || !Number.isInteger(Number(seats))) {
-    return false;
-  }
-  return true;
-};
-
-const validateTitle = (title: string) => {
-  return Boolean(title.trim());
-};
-const requestsColumns: Column<{ id: string; status: string }>[] = [
-  {
-    id: 'id',
-    title: 'id',
-    render: (request) => request.id,
-  },
-  {
-    id: 'status',
-    title: 'Статус',
-    render: (request) => request.status,
-  },
-];
-
 function App() {
-  return (
-    <>
-      <Table
-        rows={courseData}
-        getRowKey={({ id }) => id}
-        columns={courseColumns}
-      />
-      <Table
-        rows={requests}
-        getRowKey={({ id }) => id}
-        columns={requestsColumns}
-      />
-    </>
-  );
+  return <></>;
 }
 
 export default App;
