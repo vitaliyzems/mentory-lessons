@@ -6,6 +6,14 @@ export interface ICourse {
   version: number;
 }
 
+export type CoursePreview = Pick<ICourse, 'id' | 'title'>;
+
+export type CourseEdit = Partial<Pick<ICourse, 'title' | 'seats'>> & {
+  id?: never;
+  category?: never;
+  version?: never;
+};
+
 export interface CourseCardProps {
   course: ICourse;
   selectedId: string | null;

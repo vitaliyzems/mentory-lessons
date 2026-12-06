@@ -1,67 +1,58 @@
-import type { ICourse } from './types';
+import type { CourseEdit, ICourse } from './types';
 import courseDataJson from './data/courses.json';
-import { Table } from './components/Table';
-import type { Column } from './components/Table/types';
+import { applyEdit } from './utils/applyEdit';
 import './App.css';
 
 const courseData = courseDataJson satisfies ICourse[];
-const reorderedCourse = [...courseData].reverse();
-const courseColumns: Column<ICourse>[] = [
-  {
-    id: 'title',
-    title: 'Название',
-    render: (course) => course.title,
-  },
-  {
-    id: 'category',
-    title: 'Категория',
-    render: (course) => course.category,
-  },
-];
 
-const requests = [
-  { id: '1', status: 'pending' },
-  { id: '2', status: 'approved' },
-  { id: '3', status: 'pending' },
-];
-const requestsColumns: Column<{ id: string; status: string }>[] = [
-  {
-    id: 'id',
-    title: 'id',
-    render: (request) => request.id,
-  },
-  {
-    id: 'status',
-    title: 'Статус',
-    render: (request) => request.status,
-  },
-];
+const edit1: CourseEdit = { title: 'React' };
+const edit2: CourseEdit = { seats: 10 };
+const edit3: CourseEdit = {};
+// @ts-expect-error — id нельзя редактировать
+const edit4: CourseEdit = { id: '123' };
+
+console.log('edit 1', edit1);
+console.log('edit 2', edit2);
+console.log('edit 3', edit3);
+console.log('edit 4', edit4);
+
+const course = courseData[0];
+
+// Разрешённые изменения
+applyEdit(course, { title: 'React' });
+applyEdit(course, { seats: 15 });
+applyEdit(course, { title: 'React', seats: 15 });
+
+// Запрещённые изменения
+// @ts-expect-error - id нельзя менять
+applyEdit(course, { id: '2' });
+
+// @ts-expect-error - version нельзя менять
+applyEdit(course, { version: 2 });
+
+// @ts-expect-error - category нельзя менять
+applyEdit(course, { category: 'Backend' });
+
+const updatedCourse = applyEdit(course, {
+  title: 'React',
+  seats: 15,
+});
+
+console.log('Исходный курс:', course);
+console.log('Обновлённый курс:', updatedCourse);
+
+console.log('Это разные объекты:', course !== updatedCourse);
+
+const invalidEdit = {
+  id: '2',
+  title: 'React',
+};
+
+// @ts-expect-error - id нельзя передавать через edit
+applyEdit(course, invalidEdit);
 
 function App() {
-  return (
-    <>
-      <Table
-        rows={courseData}
-        getRowKey={({ id }) => id}
-        columns={courseColumns}
-      />
-      <Table
-        rows={reorderedCourse}
-        getRowKey={({ id }) => id}
-        columns={courseColumns}
-      />
-      <Table
-        rows={requests}
-        getRowKey={({ id }) => id}
-        columns={requestsColumns}
-      />
-      <Table<ICourse>
-        rows={[]}
-        getRowKey={({ id }) => id}
-        columns={courseColumns}
-      />
-    </>
-  );
+  return <></>;
 }
 
 export default App;
