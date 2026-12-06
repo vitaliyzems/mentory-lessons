@@ -1,3 +1,16 @@
+export interface CourseDTO {
+  course_id: string;
+  course_title: string;
+  seats_available: number;
+}
+
+export interface CourseModel {
+  id: string;
+  title: string;
+  seats: number;
+  available: boolean;
+}
+
 export interface ICourse {
   id: string;
   title: string;
