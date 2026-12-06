@@ -5,6 +5,7 @@ import type { Column } from './components/Table/types';
 import './App.css';
 
 const courseData = courseDataJson satisfies ICourse[];
+const reorderedCourse = [...courseData].reverse();
 const courseColumns: Column<ICourse>[] = [
   {
     id: 'title',
@@ -45,9 +46,19 @@ function App() {
         columns={courseColumns}
       />
       <Table
+        rows={reorderedCourse}
+        getRowKey={({ id }) => id}
+        columns={courseColumns}
+      />
+      <Table
         rows={requests}
         getRowKey={({ id }) => id}
         columns={requestsColumns}
+      />
+      <Table<ICourse>
+        rows={[]}
+        getRowKey={({ id }) => id}
+        columns={courseColumns}
       />
     </>
   );
