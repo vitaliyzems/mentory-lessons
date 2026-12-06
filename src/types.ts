@@ -1,3 +1,14 @@
+export type CourseCategory = 'frontend' | 'fullstack' | 'quality';
+
+export interface ValidationError {
+  path: string;
+  message: string;
+}
+
+export type ValidationResult =
+  | { success: true; data: ICourse[] }
+  | { success: false; error: ValidationError };
+
 export interface CourseDTO {
   course_id: string;
   course_title: string;

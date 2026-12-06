@@ -1,0 +1,16 @@
+[
+  {
+    "id": "react",
+    "title": "React",
+    "category": "frontend",
+    "seats": 12,
+    "version": 1
+  },
+  {
+    "id": "typescript",
+    "title": "TypeScript",
+    "category": "unknown",
+    "seats": 0.5,
+    "version": 0
+  }
+]

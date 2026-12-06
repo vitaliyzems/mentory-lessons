@@ -1,33 +1,35 @@
-import type { CourseDTO } from './types';
+import coursesJson from './data/courses.json';
+import invalidCoursesJson from './data/invalid-courses.json';
+import { validateCourses } from './utils/validateCourses';
 import './App.css';
-import { mapCourseDtoToModel } from './utils/mapCourseDto';
 
-const dtoZero: CourseDTO = {
-  course_id: '1',
-  course_title: 'JavaScript',
-  seats_available: 0,
-};
+const coursesValidationResult = validateCourses(coursesJson);
+const invalidCoursesValidationResult = validateCourses(invalidCoursesJson);
 
-const dtoEight: CourseDTO = {
-  course_id: '2',
-  course_title: 'React',
-  seats_available: 8,
-};
+const courses = coursesValidationResult.success
+  ? coursesValidationResult.data
+  : [];
 
-const modelZero = mapCourseDtoToModel(dtoZero);
-const modelEight = mapCourseDtoToModel(dtoEight);
+const invalidCourses = invalidCoursesValidationResult.success
+  ? invalidCoursesValidationResult.data
+  : [];
 
-console.log(modelZero);
-console.log(modelEight);
+if (!coursesValidationResult.success) {
+  console.error(
+    coursesValidationResult.error.path,
+    coursesValidationResult.error.message,
+  );
+}
 
-const first = mapCourseDtoToModel(dtoEight);
-const second = mapCourseDtoToModel(dtoEight);
+if (!invalidCoursesValidationResult.success) {
+  console.error(
+    invalidCoursesValidationResult.error.path,
+    invalidCoursesValidationResult.error.message,
+  );
+}
 
-console.log(
-  'Эквивалентные модели:',
-  JSON.stringify(first) === JSON.stringify(second),
-);
-console.log('DTO не изменился:', dtoEight.seats_available === 8);
+console.log('courses', courses);
+console.log('invalid courses', invalidCourses);
 
 function App() {
   return <></>;
